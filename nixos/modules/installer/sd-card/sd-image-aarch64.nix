@@ -6,8 +6,17 @@
   pkgs,
   ...
 }:
+let
+  boardDeviceTreeBlobs = [
+    "bcm2710-rpi-3-b.dtb"
+    "bcm2710-rpi-cm3.dtb"
+    "bcm2711-rpi-4-b.dtb"
+    "bcm2711-rpi-400.dtb"
+    "bcm2711-rpi-cm4.dtb"
+    "bcm2711-rpi-cm4s.dtb"
+  ];
 
-{
+in {
   imports = [
     ../../profiles/base.nix
     ./sd-image.nix
@@ -48,6 +57,8 @@
           [pi3]
           # Otherwise the serial output will be garbled.
           core_freq=250
+          dtoverlay=i2c1,pins_44_45
+          dtoverlay=i2c-rtc,mcp7940x
 
           [pi4]
           enable_gic=1
@@ -93,6 +104,7 @@
 
         # Add pi4 specific files
         cp ${pkgs.raspberrypi-armstubs}/armstub8-gic.bin firmware/armstub8-gic.bin
+<<<<<<< HEAD
         cp ${pkgs.raspberrypifw}/share/raspberrypi/boot/bcm2711-rpi-4-b.dtb firmware/
         cp ${pkgs.raspberrypifw}/share/raspberrypi/boot/bcm2711-rpi-400.dtb firmware/
         cp ${pkgs.raspberrypifw}/share/raspberrypi/boot/bcm2711-rpi-cm4.dtb firmware/
@@ -106,6 +118,11 @@
         cp ${pkgs.raspberrypifw}/share/raspberrypi/boot/bcm2712-rpi-cm5-cm5io.dtb firmware/
         cp ${pkgs.raspberrypifw}/share/raspberrypi/boot/bcm2712-rpi-cm5l-cm4io.dtb firmware/
         cp ${pkgs.raspberrypifw}/share/raspberrypi/boot/bcm2712-rpi-cm5l-cm5io.dtb firmware/
+=======
+
+        # Add device tree blobs for boards
+        ${lib.concatMapStringsSep "\n" (dtb: "cp ${pkgs.raspberrypifw}/share/raspberrypi/boot/${dtb} firmware/") boardDeviceTreeBlobs}
+>>>>>>> 678778bb74e3 (fixes for raspberry pi cm 3+)
       '';
     populateRootCommands = ''
       mkdir -p ./files/boot
