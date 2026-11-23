@@ -24,6 +24,11 @@
         "hash": "sha256-0RyBFHxixeeUl6WyHFPhV8x2/8p2i2d/UthDNmSJZTY=",
         "lts": true
     },
+    "7.2": {
+        "version": "7.2.15",
+        "hash": "sha256:1aq931l3mn0a3yix7qmkxnr1vxzw9c4afk2wxg57r4sc6bbv3xnh",
+        "lts": false
+    },
     "7.3": {
         "version": "7.3.11",
         "hash": "sha256-gROyLUDzuXEoPhNOXGZrOtfzh02cHpu8A1bKP/bPxl4=",
