@@ -17,6 +17,7 @@
   gnome-desktop,
   gtk3,
   hunspell,
+  hunspellDicts,
   json-glib,
   libhandy,
   libxkbcommon,
@@ -45,6 +46,12 @@ stdenv.mkDerivation (finalAttrs: {
 
   postPatch = ''
     patchShebangs --build tools/write-layout-info.py
+  '';
+
+  postInstall = ''
+    # The hunspell completer looks in <datadir>/hunspell.
+    install -dm755 $out/share/hunspell
+    install -m644 ${hunspellDicts.en_US}/share/hunspell/en_US.{aff,dic} $out/share/hunspell/
   '';
 
   nativeBuildInputs = [
